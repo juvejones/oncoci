@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "oncoci"
+version = "0.1.0"
+description = "Oncology competitive intelligence CLI — find the top competing assets for any target/indication"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.40.0",
+    "aiohttp>=3.9.0",
+    "click>=8.1.0",
+    "rich>=13.0.0",
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+oncoci = "oncoci.cli:cli"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-mock>=3.12.0",
+    "aioresponses>=0.7.6",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+markers = [
+    "e2e: end-to-end tests requiring real APIs (deselect with '-m not e2e')",
+    "eval: LLM quality eval tests (deselect with '-m not eval')",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["oncoci"]
