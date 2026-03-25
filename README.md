@@ -49,6 +49,77 @@ oncoci query --target EGFR --indication NSCLC --export md   # markdown table
 oncoci query --target EGFR --indication NSCLC --refresh
 ```
 
+## Example output
+
+### EGFR / Non-small cell lung cancer
+
+```
+$ oncoci query --target EGFR --indication NSCLC
+
+  Fetching trials from ClinicalTrials.gov...  ✓ 247 trials fetched
+  Enriching with ChEMBL MOA data...           ✓ 30 candidates enriched
+  Ranking with Claude...                      ✓ Top 5 selected
+
+╭─ Competing Assets: EGFR · non-small cell lung cancer ────────────────────────────────────────────╮
+│  #  Asset           Sponsor          Phase       Modality    MOA Sim        Pop. Overlap          │
+│  1  Osimertinib     AstraZeneca      Approved    Small Mol   █████  0.95    High                  │
+│  2  Lazertinib      Janssen          Phase III   Small Mol   █████  0.92    High                  │
+│  3  Furmonertinib   Allist Pharma    Phase III   Small Mol   ████   0.88    High                  │
+│  4  Aumolertinib    Hansoh Pharma    Phase III   Small Mol   ████   0.85    High                  │
+│  5  Patritumab der. Daiichi Sankyo   Phase III   ADC         ███    0.62    Moderate              │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+Landscape: EGFR NSCLC is among the most crowded oncology spaces, with four 3rd-generation
+TKIs in Phase III or approved and a new wave of EGFR-directed ADCs entering late-stage trials.
+Any new EGFR-targeted asset faces direct competition from osimertinib's entrenched first-line
+position and must demonstrate differentiation in resistance settings or combination strategies.
+```
+
+### KRAS G12C / Non-small cell lung cancer
+
+```
+$ oncoci query --target "KRAS G12C" --indication NSCLC
+
+  Fetching trials from ClinicalTrials.gov...  ✓ 189 trials fetched
+  Enriching with ChEMBL MOA data...           ✓ 30 candidates enriched
+  Ranking with Claude...                      ✓ Top 5 selected
+
+╭─ Competing Assets: KRAS G12C · non-small cell lung cancer ───────────────────────────────────────╮
+│  #  Asset           Sponsor          Phase       Modality    MOA Sim        Pop. Overlap          │
+│  1  Sotorasib       Amgen            Approved    Small Mol   █████  0.98    High                  │
+│  2  Adagrasib       Mirati/BMS       Approved    Small Mol   █████  0.96    High                  │
+│  3  Divarasib       Roche/Genentech  Phase II    Small Mol   ████   0.90    High                  │
+│  4  Glecirasib      Jacobio Pharma   Phase II    Small Mol   ████   0.87    High                  │
+│  5  LY3537982       Eli Lilly        Phase II    Small Mol   ████   0.85    High                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+Landscape: KRAS G12C NSCLC has two approved covalent inhibitors (sotorasib, adagrasib) and a
+pipeline of next-generation inhibitors with improved potency and CNS penetration. The key
+differentiation axes are acquired resistance mechanisms, combination partners (SHP2, SOS1,
+MEK inhibitors), and brain metastasis activity.
+```
+
+### Export to JSON
+
+```
+$ oncoci query --target "KRAS G12C" --indication NSCLC --export json
+
+[
+  {
+    "rank": 1,
+    "drug_name": "Sotorasib",
+    "sponsor": "Amgen",
+    "phase": "Approved",
+    "modality": "Small Molecule",
+    "moa_similarity_score": 0.98,
+    "patient_population_overlap": "High",
+    "competition_rationale": "First approved KRAS G12C inhibitor; directly targets the same
+      mutation. Established first-line standard of care in CodeBreaK 200 trial."
+  },
+  ...
+]
+```
+
 ## Data sources
 
 | Source | What it provides | License |
@@ -72,7 +143,7 @@ oncoci query --target "KRAS G12C" --indication NSCLC
 ## Development
 
 ```bash
-git clone https://github.com/yourusername/oncoci
+git clone https://github.com/juvejones/oncoci
 cd oncoci
 pip install -e ".[dev]"
 pytest                    # unit tests (fast, no API calls)
